@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "SAP ABAP-Doc getter",
+  "version": "1.0",
+  "description": "get SAP ABAP-Doc",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "storage",
+    "tabs",
+    "webNavigation",
+    "scripting"   
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+"content_scripts": [
+  {
+    "matches": [
+      "https://confluence.mts.ru/*"
+    ],
+    "js": ["content/js/common/content.js"],
+    "all_frames": true,
+    "run_at": "document_idle"    
+  }
+],    
+  "action": {
+    "default_icon": "content/icons/headIcon48.png",
+    "default_popup": "content/html/popup/popup.html",
+    "default_title": "SAP ABAP-Doc getter"
+  },
+  "background": {
+    "service_worker": "content/js/bg/background.js"
+  }
+}
