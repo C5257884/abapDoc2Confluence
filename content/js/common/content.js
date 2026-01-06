@@ -1,26 +1,6 @@
 console.log("Content script запущен на странице:", window.location.href);
 
 // Функция проверки, что страница — Confluence и в режиме редактирования
-// function checkConfluenceEditMode() {
-//   // Проверка URL на Confluence
-//   const isConfluence = window.location.href.match(/\/(confluence)\//i);
-// //   const isConfluence = window.location.href.match('confluence');
-  
-//   // Проверка режима редактирования
-//   const urlParams = new URLSearchParams(window.location.search);
-//   const isEditMode = urlParams.has('mode') && urlParams.get('mode') === 'edit';
-  
-//   // Проверка DOM на элементы редактора
-//   const editorElements = document.querySelectorAll('#content-editor, .wysiwyg, [data-testid="editor-content-area"]');
-//   const isEditorPresent = editorElements.length > 0;
-
-//   console.log("Проверка Confluence:", { isConfluence, isEditMode, isEditorPresent });
-//   return {
-//     isConfluence: !!isConfluence,
-//     isEditMode: isEditMode || isEditorPresent
-//   };
-// }
-
 function checkConfluenceEditMode() {
   const url = window.location.href;
 
@@ -46,12 +26,12 @@ function checkConfluenceEditMode() {
 }
 
 // Отправляем статус в background.js
-const status = checkConfluenceEditMode();
-console.log("Статус страницы:", status);
+const pageStatus = checkConfluenceEditMode();
+console.log("Статус страницы:", pageStatus);
 chrome.runtime.sendMessage({
   type: 'confluenceStatus',
-  isConfluence: status.isConfluence,
-  isEditMode: status.isEditMode
+  isConfluence: pageStatus.isConfluence,
+  isEditMode: pageStatus.isEditMode
 });
 
 // Обработка запросов от background.js

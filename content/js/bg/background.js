@@ -112,7 +112,7 @@ function safeSendMessage(tabId, message, callback) {
     if (chrome.runtime.lastError) {
       console.warn("sendMessage не удалось:", chrome.runtime.lastError.message);
       chrome.scripting.executeScript(
-        { target: { tabId, allFrames: true }, files: ["content.js"] },
+        { target: { tabId, allFrames: true }, files: ["content/js/common/content.js"] },
         () => {
           if (chrome.runtime.lastError) {
             console.error("executeScript ошибка:", chrome.runtime.lastError.message);

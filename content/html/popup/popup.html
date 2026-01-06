@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html>
-<head>
-  <meta charset="utf-8">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../css/popup.css">
+  </head>
+  <!-- <body>
   <h3>Get SAP ABAP-Doc</h3>
   <label>Выделенный текст:</label>
   <div id="selectedText"></div>
 
   <label>URL OData (например, /odata/v2/EntitySet):</label>
-<!-- <input type="text" id="url" value="http://11.226.0.194:8000/sap/opu/odata/sap/ZRPJ01_TEST01_SRV/">  -->
-  <input type="text" id="url" value="http://rtc-ewm-app01.tsretail.ru:8000/sap/opu/odata/sap/ZRPJ01_TEST01_SRV/">
+  // <input type="text" id="url" value="http://11.226.0.194:8000/sap/opu/odata/sap/ZRPJ01_TEST01_SRV/"> 
+  <input type="text" id="url" value="http://rtc-ewm-app01.tsretail.ru:8000">
   
   <label>Логин:</label>
   <input type="text" id="username" value="ASALEK57">
@@ -19,8 +20,36 @@
   <input type="password" id="password" value="">
   
   <button id="connectBtn">Подключиться</button>
+  <button id="disconnectBtn">Отключиться</button>
   <div id="result"></div>
   
   <script src="popup.js"></script>
-</body>
+</body> -->
+
+  <body>
+    <h3>Get SAP ABAP-Doc</h3>
+
+    <label>Выделенный текст</label>
+    <div id="selectedText"></div>
+
+    <label>OData URL</label>
+    <input type="text" id="url" />
+
+    <label>Логин</label>
+    <input type="text" id="username" />
+
+    <label>Пароль</label>
+    <input type="password" id="password" />
+
+    <div class="button-row">
+      <button id="connectBtn">Подключиться</button>
+      <button id="disconnectBtn">Отключиться</button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div id="result"></div>
+
+    <script src="popup.js"></script>
+  </body>
 </html>
