@@ -10,9 +10,7 @@
   <!-- ROOT -->
   <!-- ========================================================= -->
   <xsl:template match="/">
-    <div>
-      <xsl:apply-templates select="//div[@id='content']"/>
-    </div>
+    <xsl:apply-templates select="//div[@id='content']"/>
   </xsl:template>
 
   <!-- ========================================================= -->

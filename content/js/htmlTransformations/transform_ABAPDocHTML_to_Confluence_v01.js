@@ -10,7 +10,7 @@ const { JSDOM } = require('jsdom');
  * @param {string} xsltID - Name of XSLT
  * @returns {string} Transformed HTML string
  */
-function transformABAPDocHTMLToConfluence(html, xsltID) {
+async function transformABAPDocHTMLToConfluence(html, xsltID) {
   try {
     // Load XSLT transformation
     const xsltPath = path.join(__dirname, 'xsl', xsltID); // 'ABAPDocHTML_to_Confluence_v01.xslt'
@@ -22,14 +22,15 @@ function transformABAPDocHTMLToConfluence(html, xsltID) {
     const parser = new XmlParser();
     const xslt = new Xslt();
 
-    const xmlDocument = parser.(html);
-    const xsltDocument = xslt(xsltContent);
+    // Parse XHTML and XSLT into XML documents
+    const xmlDocument = parser.xmlParse(html);
+    const xsltDocument = parser.xmlParse(xsltContent);
 
-    // Apply XSLT transformation
-    const result = Xslt.xsltProcessor(xmlDocument, xsltDocument);
-
+    // Apply XSLT transformation (returns string in xslt-processor@3.x)
+    const result = await xslt.xsltProcess(xmlDocument, xsltDocument);
+    return result;
     // Convert result back to string
-    return xsltProcessor.serialize(result);
+    // return xsltProcessor.serialize(result);
   } catch (error) {
     console.error('XSLT transformation failed:', error.message);
     throw error;
