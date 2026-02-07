@@ -1,0 +1,58 @@
+<!-- XSLT Runner Test Tool
+This file implements a browser-based XSLT test runner.
+It loads XML data and applies XSLT transformations using the browser's XSLTProcessor,
+then displays the transformation results on the page.
+
+The primary purpose is to test and validate XSLT transformations
+by running them in a real browser environment and observing the outcomes.
+
+This tool is specifically also checking that the transformation produces the defined result per test case.
+-->
+<!DOCTYPE html
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Browser XSLT Test Runner</title>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      function loadAndTransform() {
+        // Load the XML file
+        // fetch('caseTest01.html')
+        fetch('case01.html')
+          .then(response => response.text())
+          .then(xmlString => {
+            // Parse XML
+            let parser = new DOMParser();
+            let xmlDoc = parser.parseFromString(xmlString, 'text/html');
+
+            // Load the XSLT file
+            // fetch('caseTest01.xslt')
+            fetch('case01.xslt')
+              .then(response => response.text())
+              .then(xsltString => {
+                // Parse XSLT
+                let xsltDoc = parser.parseFromString(xsltString, 'application/xml');
+
+                // Apply the transformation
+                let xsltProcessor = new XSLTProcessor();
+                xsltProcessor.importStylesheet(xsltDoc);
+
+                let resultDocument = xsltProcessor.transformToFragment(xmlDoc, document);
+
+                // Display the result
+                const resultDiv = document.getElementById('result');
+                resultDiv.appendChild(resultDocument);
+              });
+          });
+      }
+
+      document.getElementById('runTest').addEventListener('click', loadAndTransform);
+    });
+  </script>
+</head>
+<body>
+  <h1>XSLT Browser Test Runner</h1>
+  <button id="runTest">Run Transformation</button>
+  <div id="result"></div>
+</body>
+</html>

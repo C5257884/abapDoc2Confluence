@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>XSLT tests</title>
+  </head>
+  <body>
+    <script>
+      /* ---------- utils ---------- */
+      function normalizeHtml(html) {
+        return html
+          .replace(/\r?\n/g, "") // убрать переносы строк
+          .replace(/\s+/g, " ") // схлопнуть пробелы
+          .replace(/>\s+</g, "><") // убрать пробелы между тегами
+          .trim();
+      }
+
+      function loadText(url, callback) {
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.onload = function () {
+          if (xhr.status === 200 || xhr.status === 0) {
+            callback(xhr.responseText);
+          } else {
+            console.error("Failed to load:", url);
+          }
+        };
+        xhr.send();
+      }
+
+      /* ---------- test runner ---------- */
+      function runTest(name) {
+        loadText(name + ".html", function (inputHtml) {
+          loadText(name + ".expected.html", function (expectedHtml) {
+            //   "../../content/js/htmlTransformations/xsl/abapDocHTMLtoConflDoc_v01.xslt",
+            loadText("case01.xslt", function (xsltText) {
+              var parser = new DOMParser();
+
+              // var xmlDoc = parser.parseFromString(inputHtml, "text/html");
+              //   var wrappedHtml =
+              //     '<?xml version="1.0" encoding="UTF-8"?>' +
+              //     "<root>" +
+              //     inputHtml +
+              //     "</root>";
+              // var xmlDoc = parser.parseFromString(wrappedHtml, "application/xml");
+              var xmlDoc = parser.parseFromString(inputHtml, "text/html");
+              var xsltDoc = parser.parseFromString(xsltText, "application/xml");
+
+              // Apply the transformation
+              var processor = new XSLTProcessor();
+              processor.importStylesheet(xsltDoc);
+
+              var result = processor.transformToFragment(xmlDoc, document);
+
+              var containerDiv = document.createElement("div");
+              var containerResult = document.createElement("result");
+
+              var flow = 1;
+
+            switch (flow) {
+                case 1:
+                    containerDiv.appendChild(result);
+                    break;
+                case 2:
+                    containerResult.appendChild(result);
+                    break;
+            }
+
+              var actual = normalizeHtml(containerDiv.innerHTML);
+              var expected = normalizeHtml(expectedHtml);
+
+              // var actual = normalizeHtml(result.firstChild.outerHTML);
+              // var expected = normalizeHtml(expectedHtml);
+
+              if (actual === expected) {
+                console.log("✅ " + name + " passed");
+              } else {
+                console.error("❌ " + name + " failed");
+                console.log("Expected:", expected);
+                console.log("Actual  :", actual);
+              }
+            });
+          });
+        });
+      }
+
+      /* ---------- run tests ---------- */
+      runTest("case01");
+      // runTest('case02');
+      // runTest('case03');
+    </script>
+  </body>
+</html>

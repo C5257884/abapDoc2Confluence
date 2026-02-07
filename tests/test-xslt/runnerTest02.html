@@ -1,0 +1,97 @@
+<!-- XSLT Runner Test Tool (libxslt WASM)
+This file implements a browser-based XSLT test runner using libxslt WASM.
+It loads XML data and applies XSLT transformations using libxslt WASM,
+then displays the transformation results on the page.
+
+The primary purpose is to test and validate XSLT transformations
+by running them in a real browser environment with libxslt WASM processor and observing the outcomes.
+
+This tool is specifically checking that the transformation produces the defined result per test case.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Browser XSLT Test Runner (libxslt-wasm)</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      white-space: pre-wrap;
+      background: #f9f9f9;
+    }
+    button {
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>XSLT Browser Test Runner (libxslt-wasm)</h1>
+
+  <button id="runTest" disabled>Run Transformation</button>
+
+  <div id="status">Initializing libxslt-wasm…</div>
+  <div id="result"></div>
+
+  <script type="module">
+    import initLibXslt from "https://cdn.jsdelivr.net/npm/libxslt-wasm/+esm";
+
+    let libxslt;
+
+    async function init() {
+        try {
+        // libxslt = await initLibXslt();
+        console.log("Before init");
+        libxslt = await initLibXslt({
+        locateFile: (file) => {
+            if (file.endsWith(".wasm")) {
+            return "https://cdn.jsdelivr.net/npm/libxslt-wasm@0.0.14/libxslt_bg.wasm";
+            }
+            return file;
+        }
+        });
+        console.log("After init");
+
+        document.getElementById("status").textContent =
+          "libxslt-wasm initialized successfully";
+        document.getElementById("runTest").disabled = false;
+      } catch (err) {
+        document.getElementById("status").textContent =
+          "Failed to initialize libxslt-wasm";
+        console.error(err);
+      }
+    }
+
+    async function loadAndTransform() {
+      const resultDiv = document.getElementById("result");
+      resultDiv.textContent = "Running transformation…";
+
+      try {
+        const xmlText = await fetch("./case01.xml").then(r => r.text());
+        const xsltText = await fetch("./case01.xslt").then(r => r.text());
+
+        const output = libxslt.transform(xmlText, xsltText);
+
+        resultDiv.textContent = output;
+      } catch (err) {
+        resultDiv.textContent = "Transformation failed. See console.";
+        console.error(err);
+      }
+    }
+
+    document
+      .getElementById("runTest")
+      .addEventListener("click", loadAndTransform);
+
+    init();
+  </script>
+</body>
+</html>

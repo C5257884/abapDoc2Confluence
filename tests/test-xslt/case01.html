@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>Class CL_SEDI_ABAP_DOC_EXPORT</title>
+    <style type="text/css">
+      body {
+        font-family: arial;
+        font-size: 13px;
+        background-color: white;
+        margin: 0px;
+      }
+      table {
+        border: 1px solid black;
+        border-spacing: 0px;
+        border-collapse: collapse;
+        text-align: left;
+        vertical-align: top;
+        width: 100%;
+      }
+      tr {
+        vertical-align: top;
+      }
+      th {
+        border: 1px solid black;
+        padding: 4px;
+        background-color: #ebebeb;
+        text-align: left;
+      }
+      td {
+        border: 1px solid black;
+        padding: 3px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      h4 {
+        font-size: 18px;
+      }
+      h5 {
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+      a {
+        color: black;
+      }
+      #header {
+        border-bottom: 3px solid grey;
+        background-color: ghostwhite;
+        width: 100%;
+        padding: 4px;
+        padding-left: 8px;
+      }
+      #headerTitle {
+        padding: 5px;
+        font-size: 22px;
+      }
+      #content {
+        margin: 8px;
+      }
+      #footer {
+        font-size: 11px;
+        padding-bottom: 8px;
+        padding-left: 8px;
+      }
+      .identifier {
+        font-weight: bold;
+        text-transform: lowercase;
+      }
+      .methodSignature {
+        border: 0px;
+        margin: 1px;
+        width: auto;
+      }
+      .methodSignature tr {
+        text-align: left;
+        vertical-align: top;
+      }
+      .methodSignature td {
+        border: 0px;
+        padding-top: 0px;
+        padding-bottom: 0px;
+        padding-left: 0px;
+        padding-right: 5px;
+      }
+      .methodParametersDocumentation {
+        border: 0px;
+        margin-left: 5px;
+        width: auto;
+      }
+      .methodParametersDocumentation td {
+        border: 0px;
+        padding-top: 0px;
+        padding-bottom: 0px;
+        padding-left: 0px;
+        padding-right: 5px;
+      }
+      .parametersTable {
+        border: 0px;
+      }
+      .fieldName {
+      }
+      .methodName {
+      }
+      .parameterName {
+      }
+      .exceptionName {
+      }
+      .objectName {
+        text-transform: uppercase;
+      }
+      .interfaceName {
+        font-weight: normal;
+      }
+      .exceptions {
+        border: 0px;
+        width: auto;
+      }
+      .exceptions td {
+        border: 0px;
+        padding: 0px;
+        padding-top: 0px;
+        padding-bottom: 0px;
+        padding-left: 0px;
+        padding-right: 5px;
+      }
+      .abapDocComment p {
+        margin-top: 0px;
+      }
+      .shorttext {
+        margin-top: 0px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="header">
+      <div id="navigationMenu">
+        <a href="#attributes">Attributes</a> | <a href="#methods">Methods</a>
+      </div>
+    </div>
+    <div id="content">
+      <h2>
+        Class <span class="identifier objectName">CL_SEDI_ABAP_DOC_EXPORT</span>
+      </h2>
+      <p>public final create private</p>
+      <h4>Documentation</h4>
+      <span title="Short Text"
+        >Access&#x20;to&#x20;Code&#x20;Element&#x20;Info</span
+      ><span class="abapDocComment">
+        Delivers ADT Element Info for multiple ABAP programs</span
+      >
+      <h4 id="attributes">Attributes</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Visibility and Level</th>
+            <th>Name</th>
+            <th>Documentation</th>
+          </tr>
+        </thead>
+        <tr>
+          <td>private instance</td>
+          <td>
+            <span class="identifier fieldName">converter_util</span> type ref to
+            CL_SEDI_ABAP_DOC_CONVERTER
+          </td>
+          <td>&#160;</td>
+        </tr>
+        <tr>
+          <td>private instance</td>
+          <td>
+            <span class="identifier fieldName">log_util</span> type ref to
+            CL_SEDI_ABAP_DOC_LOGGER
+          </td>
+          <td>&#160;</td>
+        </tr>
+      </table>
+      <h4 id="methods">Methods</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Visibility and Level</th>
+            <th>Name</th>
+            <th>Documentation</th>
+          </tr>
+        </thead>
+        <tr>
+          <td>public static</td>
+          <td>
+            <table class="methodSignature">
+              <tr>
+                <td colspan="3">
+                  <span class="identifier methodName">create_instance</span>
+                </td>
+              </tr>
+              <tr>
+                <td>returning</td>
+                <td>
+                  value(<span class="identifier parameterName">result</span>)
+                </td>
+                <td>type ref to CL_SEDI_ABAP_DOC_EXPORT</td>
+              </tr>
+            </table>
+          </td>
+          <td>&#160;</td>
+        </tr>
+        <tr>
+          <td>public instance</td>
+          <td>
+            <table class="methodSignature">
+              <tr>
+                <td colspan="3">
+                  <span class="identifier methodName"
+                    >get_ei_of_program_as_html_page</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>importing</td>
+                <td>
+                  <span class="identifier parameterName">program_id</span>
+                </td>
+                <td>type IF_SEDI_ABAP_DOC_EXPORT=>TY_PROGRAM_ID_TADIR</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>
+                  <span class="identifier parameterName">scope_visibility</span>
+                </td>
+                <td>
+                  like
+                  IF_SEDI_ABAP_DOC_EXPORT=>CO_FILTER_SCOPE-VISIBILITY_PUBLIC
+                  default
+                  IF_SEDI_ABAP_DOC_EXPORT&#x3d;&gt;CO_FILTER_SCOPE-VISIBILITY_PUBLIC
+                </td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>
+                  <span class="identifier parameterName">scope_shorttext</span>
+                </td>
+                <td>
+                  like
+                  IF_SEDI_ABAP_DOC_EXPORT=>CO_FILTER_DOC-ABAPDOC_MASKS_SHORTTEXT
+                  default
+                  IF_SEDI_ABAP_DOC_EXPORT&#x3d;&gt;CO_FILTER_DOC-ABAPDOC_MASKS_SHORTTEXT
+                </td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>
+                  <span class="identifier parameterName"
+                    >html_href_stylesheet</span
+                  >
+                </td>
+                <td>type STRING optional</td>
+              </tr>
+              <tr>
+                <td>exporting</td>
+                <td>
+                  <span class="identifier parameterName">export_log</span>
+                </td>
+                <td>type CL_SEDI_ABAP_DOC_LOGGER=>TY_LOG_TAB</td>
+              </tr>
+              <tr>
+                <td>returning</td>
+                <td>
+                  value(<span class="identifier parameterName">html_page</span>)
+                </td>
+                <td>type STRING</td>
+              </tr>
+            </table>
+          </td>
+          <td>
+            <span class="abapDocComment">
+              delivers element info of program as HTML page
+            </span>
+            <h5>Parameters</h5>
+            <table class="methodParametersDocumentation">
+              <tr>
+                <td>
+                  <span class="identifier parameterName">program_id</span>
+                </td>
+                <td><span class="abapDocComment"> TADIR data </span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="identifier parameterName"
+                    >html_href_stylesheet</span
+                  >
+                </td>
+                <td>
+                  <span class="abapDocComment">
+                    reference to external stylesheet file to be added to the
+                    HEAD element of the HTML page</span
+                  >
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>public instance</td>
+          <td>
+            <table class="methodSignature">
+              <tr>
+                <td colspan="3">
+                  <span class="identifier methodName">zip_ei_html_pages</span>
+                </td>
+              </tr>
+              <tr>
+                <td>importing</td>
+                <td>
+                  <span class="identifier parameterName">program_id_tab</span>
+                </td>
+                <td>type IF_SEDI_ABAP_DOC_EXPORT=>TY_PROGRAM_ID_TADIR_TAB</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>
+                  <span class="identifier parameterName"
+                    >package_hierarchy</span
+                  >
+                </td>
+                <td>
+                  type CL_PAK_PACKAGE_QUERIES=>TT_SUBPACKAGE_INFO optional
+                </td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>
+                  <span class="identifier parameterName">scope_visibility</span>
+                </td>
+                <td>
+                  like
+                  IF_SEDI_ABAP_DOC_EXPORT=>CO_FILTER_SCOPE-VISIBILITY_PUBLIC
+                  default
+                  IF_SEDI_ABAP_DOC_EXPORT&#x3d;&gt;CO_FILTER_SCOPE-VISIBILITY_PUBLIC
+                </td>
+              </tr>
+              <tr>
+                <td></td>
+                <td>
+                  <span class="identifier parameterName">scope_shorttext</span>
+                </td>
+                <td>
+                  like
+                  IF_SEDI_ABAP_DOC_EXPORT=>CO_FILTER_DOC-ABAPDOC_MASKS_SHORTTEXT
+                  default
+                  IF_SEDI_ABAP_DOC_EXPORT&#x3d;&gt;CO_FILTER_DOC-ABAPDOC_MASKS_SHORTTEXT
+                </td>
+              </tr>
+              <tr>
+                <td>exporting</td>
+                <td>
+                  <span class="identifier parameterName"
+                    >zip_archive_xstring</span
+                  >
+                </td>
+                <td>type XSTRING</td>
+              </tr>
+              <tr>
+                <td></td>
+                <td><span class="identifier parameterName">zip_log</span></td>
+                <td>type CL_SEDI_ABAP_DOC_LOGGER=>TY_LOG_TAB</td>
+              </tr>
+            </table>
+          </td>
+          <td>
+            <span class="abapDocComment">
+              Delivers zip archive containing multiple HTML pages with Element
+              Info (aka ABAP Doc) of ABAP Programs from a given program set.
+              Only active versions of programs are being processed. One separate
+              HTML page is generated for each program. The program set is a
+              conjunction of importing parameters:
+            </span>
+            <h5>Parameters</h5>
+            <table class="methodParametersDocumentation">
+              <tr>
+                <td>
+                  <span class="identifier parameterName">program_id_tab</span>
+                </td>
+                <td><span class="abapDocComment"> TADIR IDs </span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="identifier parameterName"
+                    >package_hierarchy</span
+                  >
+                </td>
+                <td><span class="abapDocComment"> package hierarchy </span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="identifier parameterName">scope_visibility</span>
+                </td>
+                <td>
+                  <span class="abapDocComment">
+                    customizing: visibility section(s) to retrieve (applies to
+                    classes only)
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="identifier parameterName">scope_shorttext</span>
+                </td>
+                <td>
+                  <span class="abapDocComment">
+                    customizing: retrieve ABAP Doc comment or/and Short text?
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="identifier parameterName"
+                    >zip_archive_xstring</span
+                  >
+                </td>
+                <td>
+                  <span class="abapDocComment">
+                    ABAP Doc Export zip file including style sheet and export
+                    log
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="identifier parameterName">zip_log</span></td>
+                <td>
+                  <span class="abapDocComment">
+                    zip log - relates to zipping step only, actual export log is
+                    part of zip_archive</span
+                  >
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>private instance</td>
+          <td>
+            <table class="methodSignature">
+              <tr>
+                <td colspan="3">
+                  <span class="identifier methodName">get_readme_txt</span>
+                </td>
+              </tr>
+              <tr>
+                <td>exporting</td>
+                <td><span class="identifier parameterName">error_msg</span></td>
+                <td>type STRING</td>
+              </tr>
+              <tr>
+                <td>returning</td>
+                <td>
+                  value(<span class="identifier parameterName">result</span>)
+                </td>
+                <td>type STRING</td>
+              </tr>
+            </table>
+          </td>
+          <td>
+            <span class="abapDocComment">
+              Builds the text for the readme file
+            </span>
+            <h5>Parameters</h5>
+            <table class="methodParametersDocumentation">
+              <tr>
+                <td><span class="identifier parameterName">result</span></td>
+                <td><span class="abapDocComment"> readme text</span></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>private instance</td>
+          <td>
+            <table class="methodSignature">
+              <tr>
+                <td colspan="3">
+                  <span class="identifier methodName"
+                    >get_readme_txt_fallback</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>returning</td>
+                <td>
+                  value(<span class="identifier parameterName">result</span>)
+                </td>
+                <td>type STRING</td>
+              </tr>
+            </table>
+          </td>
+          <td>
+            <span class="abapDocComment">
+              Builds the text for the readme file
+            </span>
+            <h5>Parameters</h5>
+            <table class="methodParametersDocumentation">
+              <tr>
+                <td><span class="identifier parameterName">result</span></td>
+                <td><span class="abapDocComment"> readme text</span></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>private instance</td>
+          <td>
+            <table class="methodSignature">
+              <tr>
+                <td colspan="3">
+                  <span class="identifier methodName"
+                    >map_visibility_to_read_api</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>importing</td>
+                <td>
+                  <span class="identifier parameterName"
+                    >visibility_export_api</span
+                  >
+                </td>
+                <td>
+                  like
+                  IF_SEDI_ABAP_DOC_EXPORT=>CO_FILTER_SCOPE-VISIBILITY_PUBLIC
+                </td>
+              </tr>
+              <tr>
+                <td>returning</td>
+                <td>
+                  value(<span class="identifier parameterName">result</span>)
+                </td>
+                <td>
+                  like
+                  CL_SEDI_ABAP_DOC_READ_ELEMINFO=>CO_FILTER-VISIBILITY-PUBLIC_SECTION
+                </td>
+              </tr>
+            </table>
+          </td>
+          <td>&#160;</td>
+        </tr>
+      </table>
+    </div>
+    <div id="footer">Generated on 05.01.2026</div>
+  </body>
+</html>

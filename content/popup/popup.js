@@ -89,9 +89,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
 
                 const queryUrl =
-                    `${data.odataUrl}/sap/opu/odata/sap/ZRPJ01_TEST01_SRV/abapDocSet('${encodeURIComponent(data.selectedText || '')}')`;
+                    //`${data.odataUrl}/sap/opu/odata/sap/ZRPJ01_TEST01_SRV/abapDocSet('${encodeURIComponent(data.selectedText || '')}')`;
+                    `${data.odataUrl}/sap/opu/odata4/sap/zzabap_doc/default/sap/zzsrv_abap_doc/0001/abapObjectDocSet(objectID='${encodeURIComponent(data.selectedText || '')}')`;
 
-                try {
+                    try {
                     const response = await fetch(queryUrl, { headers });
 
                     if (!response.ok) {
